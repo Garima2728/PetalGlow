@@ -18,3 +18,4 @@ Open http://localhost:5173
 
 - React 19, React Router, Tailwind CSS 4, Vite
 - Express backend (`server.js`)
+"# PetalGlow" 
