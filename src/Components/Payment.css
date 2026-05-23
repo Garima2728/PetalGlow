@@ -1,0 +1,23 @@
+.font-playfair { font-family: 'Playfair Display', serif; }
+        .font-montserrat { font-family: 'Montserrat', sans-serif; }
+        .font-cormorant { font-family: 'Cormorant Garamond', serif; }
+        .font-didot { font-family: 'Didot', serif; }
+        
+        .checkout-gradient {
+            background: linear-gradient(135deg, #fdf2f2 0%, #fce8f3 50%, #f3e8fd 100%);
+        }
+        
+        .payment-card {
+            transition: all 0.3s ease;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .payment-card:hover {
+            border-color: #ec4899;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        
+        .payment-card.selected {
+            border-color: #ec4899;
+            background-color: #fdf2f8;
+        }

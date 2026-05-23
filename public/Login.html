@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | PetalGlow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&family=Cormorant+Garamond:wght@400;600&family=Didot&display=swap" rel="stylesheet">
+    <style>
+        .font-playfair { font-family: 'Playfair Display', serif; }
+        .font-montserrat { font-family: 'Montserrat', sans-serif; }
+        .font-cormorant { font-family: 'Cormorant Garamond', serif; }
+        
+        .login-gradient {
+            background: linear-gradient(135deg, #fdf2f2 0%, #fce8f3 50%, #f3e8fd 100%);
+        }
+        
+        .login-card {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .input-field:focus {
+            box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.2);
+        }
+        
+        .social-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .toggle-password {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .toggle-password:hover {
+            color: #ec4899;
+        }
+    </style>
+</head>
+<body class="font-montserrat bg-white text-gray-800">
+    <!-- Announcement Bar -->
+    <div class="bg-black text-white text-sm py-2 px-4 flex justify-between items-center">
+        <div class="flex space-x-4">
+            <span>Free shipping on orders over ₹500</span>
+            <span>|</span>
+            <span>New customers get 15% off</span>
+        </div>
+        <div class="hidden md:flex space-x-4">
+            <a href="#" class="hover:text-pink-200 transition">Store Locator</a>
+            <a href="#" class="hover:text-pink-200 transition">Customer Care</a>
+            <a href="#" class="hover:text-pink-200 transition">Sustainability</a>
+        </div>
+    </div>
+    
+    <!-- Main Navigation -->
+    <header class="sticky top-0 z-50 bg-white bg-opacity-90 backdrop-blur-sm border-b border-gray-100">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Left Navigation -->
+                <nav class="hidden lg:flex space-x-8">
+                    <a href="#" class="font-cormorant text-lg hover:text-pink-500 transition">Skincare</a>
+                    <a href="#" class="font-cormorant text-lg hover:text-pink-500 transition">Makeup</a>
+                    <a href="#" class="font-cormorant text-lg hover:text-pink-500 transition">Fragrance</a>
+                </nav>
+                
+                <!-- Logo -->
+                <div class="flex-1 flex justify-center lg:justify-center">
+                    <a href="#" class="font-playfair text-3xl font-bold tracking-wider">
+                        <span class="text-pink-500">PETAL</span><span class="text-gray-800">GLOW</span>
+                    </a>
+                </div>
+                
+                <!-- Right Navigation -->
+                <div class="flex items-center space-x-6">
+                    <div class="hidden lg:flex space-x-6">
+                        <a href="#" class="font-cormorant text-lg hover:text-pink-500 transition">Wellness</a>
+                        <a href="#" class="font-cormorant text-lg hover:text-pink-500 transition">About</a>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button class="hover:text-pink-500 transition">
+                            <i class="fas fa-search text-lg"></i>
+                        </button>
+                        <button class="hover:text-pink-500 transition">
+                            <i class="fas fa-user text-lg"></i>
+                        </button>
+                        <button class="hover:text-pink-500 transition relative">
+                            <i class="fas fa-shopping-bag text-lg"></i>
+                            <span class="absolute -top-2 -right-2 bg-pink-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Login Section -->
+    <section class="login-gradient min-h-screen py-16 flex items-center">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto flex flex-col md:flex-row bg-white rounded-xl overflow-hidden login-card">
+                <!-- Login Form -->
+                <div class="md:w-1/2 p-8 md:p-12">
+                    <h2 class="font-playfair text-3xl mb-6">Welcome Back</h2>
+                    <p class="text-gray-600 mb-8">Sign in to access your account, wishlist, and order history.</p>
+                    
+                    <form class="space-y-6">
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                            <input type="email" id="email" 
+                                   class="input-field w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent transition" 
+                                   placeholder="your@email.com">
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                                <a href="#" class="text-sm text-pink-500 hover:text-pink-600">Forgot password?</a>
+                            </div>
+                            <div class="relative">
+                                <input type="password" id="password" 
+                                       class="input-field w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent transition" 
+                                       placeholder="••••••••">
+                                <span class="toggle-password absolute right-3 top-3 text-gray-400">
+                                    <i class="far fa-eye"></i>
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <input type="checkbox" id="remember" 
+                                   class="h-4 w-4 text-pink-500 focus:ring-pink-500 border-gray-300 rounded">
+                            <label for="remember" class="ml-2 block text-sm text-gray-700">
+                                Remember me
+                            </label>
+                        </div>
+                        
+                        <button type="submit" 
+                                class="w-full bg-pink-500 hover:bg-pink-600 text-white py-3 rounded-full font-medium transition transform hover:scale-105">
+                            Sign In
+                        </button>
+                    </form>
+                    
+                    <div class="relative my-8">
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="w-full border-t border-gray-300"></div>
+                        </div>
+                        <div class="relative flex justify-center text-sm">
+                            <span class="px-2 bg-white text-gray-500">
+                                Or continue with
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-3 gap-4">
+                        <a href="#" class="social-btn bg-white border border-gray-300 rounded-lg py-2 flex items-center justify-center text-gray-700 hover:border-pink-500 hover:text-pink-500 transition">
+                            <i class="fab fa-google text-lg"></i>
+                        </a>
+                        <a href="#" class="social-btn bg-white border border-gray-300 rounded-lg py-2 flex items-center justify-center text-gray-700 hover:border-pink-500 hover:text-pink-500 transition">
+                            <i class="fab fa-facebook-f text-lg"></i>
+                        </a>
+                        <a href="#" class="social-btn bg-white border border-gray-300 rounded-lg py-2 flex items-center justify-center text-gray-700 hover:border-pink-500 hover:text-pink-500 transition">
+                            <i class="fab fa-apple text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Sign Up Section -->
+                <div class="md:w-1/2 bg-gray-50 p-8 md:p-12 flex flex-col justify-center">
+                    <div class="text-center mb-8">
+                        <div class="floating inline-block mb-6">
+                            <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1287&q=80" 
+                                 alt="PetalGlow Products" 
+                                 class="rounded-lg w-full max-w-xs mx-auto">
+                        </div>
+                        <h3 class="font-playfair text-2xl mb-2">New to PetalGlow?</h3>
+                        <p class="text-gray-600 mb-6">Create an account to enjoy these benefits:</p>
+                        <ul class="space-y-2 text-gray-700 text-left max-w-xs mx-auto">
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-pink-500 mr-2"></i>
+                                <span>Faster checkout</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-pink-500 mr-2"></i>
+                                <span>Order history</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-pink-500 mr-2"></i>
+                                <span>Wishlist saving</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-pink-500 mr-2"></i>
+                                <span>Exclusive offers</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="#" class="w-full border-2 border-pink-500 text-pink-500 hover:bg-pink-500 hover:text-white py-3 rounded-full font-medium text-center transition">
+                        Create Account
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
+                <div class="lg:col-span-2">
+                    <h3 class="font-playfair text-2xl text-white mb-4">
+                        <span class="text-pink-500">PETAL</span><span class="text-white">GLOW</span>
+                    </h3>
+                    <p class="mb-4">
+                        Luxury beauty and wellness products curated for your unique glow. Discover your perfect routine with our expert recommendations.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-pink-500 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-pink-500 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-pink-500 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-pink-500 transition">
+                            <i class="fab fa-pinterest-p"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-pink-500 transition">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-medium text-white mb-4">Shop</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-pink-500 transition">Skincare</a></li>
+                        <li><a href="#" class="hover:text-pink-500 transition">Makeup</a></li>
+                        <li><a href="#" class="hover:text-pink-500 transition">Fragrance</a></li>
+                        <li><a href="#" class="hover:text-pink-500 transition">Wellness</a></li>
+                        <li><a href="#" class="hover:text-pink-500 transition">New Arrivals</a></li>
+                        <li><a href="#" class="hover:text-pink-500 transition">Best Sellers</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-medium text-white mb-4">About</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-pink-500 transition">Our Story</a></li>
+                        <li><a href="#" class="hover:text-pink-500 transition">Sustainability</a></li>
+                        <li><a href="#" class="hover:text-pink-500 transition">Press</a></li>
+                        <li><a href="#" class="hover:text-pink-500 transition">Careers</a></li>
+                        <li><a href="#" class="hover:text-pink-500 transition">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-medium text-white mb-4">Help</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-pink-500 transition">Customer Service</a></li>
+                        <li><a href="#" class="hover:text-pink-500 transition">Shipping & Returns</a></li>
+                        <li><a href="#" class="hover:text-pink-500 transition">Store Locator</a></li>
+                        <li><a href="#" class="hover:text-pink-500 transition">FAQ</a></li>
+                        <li><a href="#" class="hover:text-pink-500 transition">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <div class="text-sm text-gray-500 mb-4 md:mb-0">
+                    &copy; 2023 PetalGlow. All rights reserved.
+                </div>
+                <div class="flex flex-wrap gap-4 text-sm">
+                    <a href="#" class="hover:text-pink-500 transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-pink-500 transition">Terms of Service</a>
+                    <a href="#" class="hover:text-pink-500 transition">Accessibility</a>
+                    <a href="#" class="hover:text-pink-500 transition">Do Not Sell My Information</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Toggle password visibility
+        const togglePassword = document.querySelector('.toggle-password');
+        const password = document.querySelector('#password');
+        
+        togglePassword.addEventListener('click', function() {
+            const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+            password.setAttribute('type', type);
+            this.innerHTML = type === 'password' ? '<i class="far fa-eye"></i>' : '<i class="far fa-eye-slash"></i>';
+        });
+        
+        // Social button hover effect
+        const socialBtns = document.querySelectorAll('.social-btn');
+        socialBtns.forEach(btn => {
+            btn.addEventListener('mouseenter', () => {
+                btn.style.transform = 'translateY(-2px)';
+                btn.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1)';
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = 'translateY(0)';
+                btn.style.boxShadow = 'none';
+            });
+        });
+    </script>
+</body>
+</html

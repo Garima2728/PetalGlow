@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | PetalsGlow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&family=Cormorant+Garamond:wght@400;600&family=Didot&display=swap" rel="stylesheet">
+    <style>
+        .font-playfair { font-family: 'Playfair Display', serif; }
+        .font-montserrat { font-family: 'Montserrat', sans-serif; }
+        .font-cormorant { font-family: 'Cormorant Garamond', serif; }
+        .font-didot { font-family: 'Didot', serif; }
+        
+        .empty-cart {
+            background: linear-gradient(135deg, #fdf2f2 0%, #fce8f3 50%, #f3e8fd 100%);
+        }
+        
+        .quantity-selector {
+            border: 1px solid #e5e7eb;
+            border-radius: 9999px;
+            display: inline-flex;
+        }
+        
+        .quantity-btn {
+            width: 2rem;
+            height: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #6b7280;
+        }
+        
+        .quantity-btn:hover {
+            color: #ec4899;
+        }
+        
+        .quantity-input {
+            width: 2.5rem;
+            text-align: center;
+            border: none;
+            background: transparent;
+        }
+        
+        .quantity-input::-webkit-outer-spin-button,
+        .quantity-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="font-montserrat bg-white text-gray-800">
+    <!-- Announcement Bar -->
+    <div class="bg-black text-white text-sm py-2 px-4 flex justify-between items-center">
+        <div class="flex space-x-4">
+            <span>Free shipping on orders over ₹500</span>
+            <span>|</span>
+            <span>New customers get 15% off</span>
+        </div>
+        <div class="hidden md:flex space-x-4">
+            <a href="#" class="hover:text-pink-200 transition">Store Locator</a>
+            <a href="#" class="hover:text-pink-200 transition">Customer Care</a>
+            <a href="#" class="hover:text-pink-200 transition">Sustainability</a>
+        </div>
+    </div>
+    
+    <!-- Main Navigation -->
+    <header class="sticky top-0 z-50 bg-white bg-opacity-90 backdrop-blur-sm border-b border-gray-100">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Left Navigation -->
+                <nav class="hidden lg:flex space-x-8">
+                    <a href="#" class="font-cormorant text-lg hover:text-pink-500 transition">Skincare</a>
+                    <a href="#" class="font-cormorant text-lg hover:text-pink-500 transition">Makeup</a>
+                    <a href="#" class="font-cormorant text-lg hover:text-pink-500 transition">Fragrance</a>
+                </nav>
+                
+                <!-- Logo -->
+                <div class="flex-1 flex justify-center lg:justify-center">
+                    <a href="#" class="font-playfair text-3xl font-bold tracking-wider">
+                        <span class="text-pink-500">PETAL</span><span class="text-gray-800">GLOW</span>
+                    </a>
+                </div>
+                
+                <!-- Right Navigation -->
+                <div class="flex items-center space-x-6">
+                    <div class="hidden lg:flex space-x-6">
+                        <a href="#" class="font-cormorant text-lg hover:text-pink-500 transition">Wellness</a>
+                        <a href="#" class="font-cormorant text-lg hover:text-pink-500 transition">About</a>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button class="hover:text-pink-500 transition">
+                            <i class="fas fa-search text-lg"></i>
+                        </button>
+                        <button class="hover:text-pink-500 transition">
+                            <i class="fas fa-user text-lg"></i>
+                        </button>
+                        <button class="hover:text-pink-500 transition relative">
+                            <i class="fas fa-shopping-bag text-lg"></i>
+                            <span class="absolute -top-2 -right-2 bg-pink-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Mobile Menu Button -->
+    <div class="lg:hidden fixed bottom-6 right-6 z-50">
+        <button class="bg-pink-500 text-white rounded-full p-4 shadow-lg hover:bg-pink-600 transition transform hover:scale-110">
+            <i class="fas fa-bars text-xl"></i>
+        </button>
+    </div>
+    
+    <!-- Cart Header -->
+    <section class="py-12 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h1 class="font-playfair text-3xl md:text-4xl">Your Cart</h1>
+        </div>
+    </section>
+    
+    <!-- Cart Content -->
+    <section class="py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Cart Items -->
+                <div class="lg:w-2/3">
+                    <!-- Empty Cart State -->
+                    <!-- <div class="empty-cart rounded-lg p-12 text-center">
+                        <i class="fas fa-shopping-bag text-5xl text-pink-400 mb-4"></i>
+                        <h3 class="font-playfair text-2xl mb-2">Your Cart is Empty</h3>
+                        <p class="text-gray-600 mb-6">Looks like you haven't added anything to your cart yet</p>
+                        <a href="#" class="bg-pink-500 hover:bg-pink-600 text-white px-8 py-3 rounded-full font-medium inline-block transition">
+                            Start Shopping
+                        </a>
+                    </div> -->
+                    
+                    <!-- Cart with items -->
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden">
+                        <!-- Cart Item 1 -->
+                        <div class="p-4 border-b border-gray-100 flex flex-col md:flex-row">
+                            <div class="md:w-1/4 mb-4 md:mb-0">
+                                <img src="https://tse2.mm.bing.net/th/id/OIP.wY4IqrPi0VhCfIeOnLOeswHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+                                     alt="Luminous Serum" 
+                                     class="w-full h-48 object-cover rounded-lg">
+                            </div>
+                            <div class="md:w-3/4 md:pl-6 flex flex-col">
+                                <div class="flex justify-between items-start mb-2">
+                                    <div>
+                                        <h3 class="font-medium text-lg">Luminous Glow Serum</h3>
+                                        <p class="text-gray-500 text-sm">By La Prairie</p>
+                                    </div>
+                                    <span class="text-pink-500 font-medium text-lg">₹1000</span>
+                                </div>
+                                <div class="flex items-center mb-4">
+                                    <div class="flex text-yellow-400 text-sm">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                    </div>
+                                    <span class="text-gray-500 text-sm ml-2">(1442 reviews)</span>
+                                </div>
+                                
+                                <div class="mt-auto flex flex-wrap items-center justify-between gap-4">
+                                    <div class="quantity-selector">
+                                        <button class="quantity-btn decrement">-</button>
+                                        <input type="number" value="1" min="1" class="quantity-input">
+                                        <button class="quantity-btn increment">+</button>
+                                    </div>
+                                    
+                                    <div class="flex space-x-4">
+                                        <button class="text-gray-500 hover:text-pink-500 text-sm font-medium transition flex items-center">
+                                            <i class="far fa-heart mr-2"></i> Move to Wishlist
+                                        </button>
+                                        <button class="text-gray-500 hover:text-pink-500 text-sm font-medium transition flex items-center">
+                                            <i class="far fa-trash-alt mr-2"></i> Remove
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Cart Item 2 -->
+                        <div class="p-4 border-b border-gray-100 flex flex-col md:flex-row">
+                            <div class="md:w-1/4 mb-4 md:mb-0">
+                                <img src="https://i.pinimg.com/1200x/e9/7e/e1/e97ee1c092ff5594b7cfdce6e4754de7.jpg" 
+                                     alt="Velvet Lipstick" 
+                                     class="w-full h-48 object-cover rounded-lg">
+                            </div>
+                            <div class="md:w-3/4 md:pl-6 flex flex-col">
+                                <div class="flex justify-between items-start mb-2">
+                                    <div>
+                                        <h3 class="font-medium text-lg">Velvet Matte Lipstick</h3>
+                                        <p class="text-gray-500 text-sm">By Tom Ford</p>
+                                    </div>
+                                    <span class="text-pink-500 font-medium text-lg">₹4200</span>
+                                </div>
+                                <div class="flex items-center mb-4">
+                                    <div class="flex text-yellow-400 text-sm">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                    <span class="text-gray-500 text-sm ml-2">(809 reviews)</span>
+                                </div>
+                                
+                                <div class="mt-auto flex flex-wrap items-center justify-between gap-4">
+                                    <div class="quantity-selector">
+                                        <button class="quantity-btn decrement">-</button>
+                                        <input type="number" value="1" min="1" class="quantity-input">
+                                        <button class="quantity-btn increment">+</button>
+                                    </div>
+                                    
+                                    <div class="flex space-x-4">
+                                        <button class="text-gray-500 hover:text-pink-500 text-sm font-medium transition flex items-center">
+                                            <i class="far fa-heart mr-2"></i> Move to Wishlist
+                                        </button>
+                                        <button class="text-gray-500 hover:text-pink-500 text-sm font-medium transition flex items-center">
+                                            <i class="far fa-trash-alt mr-2"></i> Remove
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Promo Code -->
+                        <div class="p-4 border-b border-gray-100">
+                            <h3 class="font-medium mb-3">Promo Code</h3>
+                            <div class="flex">
+                                <input type="text" placeholder="Enter promo code" 
+                                       class="flex-1 px-4 py-3 rounded-l-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent">
+                                <button class="bg-gray-800 hover:bg-gray-700 text-white px-6 py-3 rounded-r-lg font-medium transition">
+                                    Apply
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Order Note -->
+                        <div class="p-4">
+                            <h3 class="font-medium mb-3">Order Note</h3>
+                            <textarea placeholder="Add a note to your order (optional)" 
+                                      class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent h-24"></textarea>
+                        </div>
+                    </div>
+                    
+                    <!-- Continue Shopping -->
+                    <div class="mt-6">
+                        <a href="#" class="text-pink-500 hover:text-pink-600 font-medium flex items-center">
+                            <i class="fas fa-arrow-left mr-2"></i> Continue Shopping
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Order Summary -->
+                <div class="lg:w-1/3">
+                    <div class="bg-gray-50 rounded-lg p-6 sticky top-4">
+                        <h3 class="font-playfair text-xl mb-6">Order Summary</h3>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Subtotal (2 items)</span>
+                                <span>₹</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Shipping</span>
+                                <span class="text-pink-500">Free</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Tax</span>
+                                <span>₹00</span>
+                            </div>
+                            <div class="flex justify-between font-medium text-lg pt-3 border-t border-gray-200">
+                                <span>Total</span>
+                                <span>₹5200</span>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full bg-pink-500 hover:bg-pink-600 text-white py-3 rounded-full font-medium transition mb-4">
+                            Proceed to Checkout
+                        </button>
+                        
+                        <div class="text-center text-sm text-gray-500 mb-4">
+                            or
+                        </div>
+                        
+                        <button class="w-full bg-white border border-gray-300 hover:bg-gray-50 text-gray-800 py-3 rounded-full font-medium transition flex items-center justify-center">
+                            
+                            Checkout with PayPal
+                        </button>
+                        
+                        <div class="mt-6 text-sm text-gray-500">
+                            <p class="mb-2">By placing your order, you agree to PetalGlow's <a href="#" class="text-pink-500 hover:underline">Terms of Service</a> and <a href="#" class="text-pink-500 hover:underline">Privacy Policy</a>.</p>
+                            <div class="flex items-center justify-center">
+                                <i class="fas fa-lock text-pink-500 mr-2"></i>
+                                <span>Secure checkout</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Recently Viewed -->
+                    <div class="bg-gray-50 rounded-lg p-6 mt-6">
+                        <h3 class="font-playfair text-xl mb-4">Recently Viewed</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" 
+                                     alt="Product" 
+                                     class="w-16 h-16 object-cover rounded-lg">
+                                <div class="ml-3">
+                                    <h4 class="font-medium text-sm">Hydrating Toner</h4>
+                                    <p class="text-gray-500 text-xs">By Tatcha</p>
+                                    <span class="text-pink-500 text-sm font-medium">₹65</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <img src="https://images.unsplash.com/photo-1625772452859-1c03d5bf1137?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" 
+                                     alt="Product" 
+                                     class="w-16 h-16 object-cover rounded-lg">
+                                <div class="ml-3">
+                                    <h4 class="font-medium text-sm">Mascara</h4>
+                                    <p class="text-gray-500 text-xs">By Charlotte Tilbury</p>
+                                    <span class="text-pink-500 text-sm font-medium">₹38</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Newsletter -->
+    <section class="py-16 bg-pink-50">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <div class="text-center">
+                <h2 class="font-playfair text-3xl mb-4">Join Our Community</h2>
+                <p class="text-gray-700 mb-8 max-w-2xl mx-auto">
+                    Subscribe to our newsletter for exclusive offers, beauty tips, and early access to new products.
+                </p>
+                <form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                    <input type="email" placeholder="Your email address" 
+                           class="flex-1 px-4 py-3 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent">
+                    <button type="submit" 
+                            class="bg-pink-500 hover:bg-pink-600 text-white px-6 py-3 rounded-full font-medium transition transform hover:scale-105">
+                        Subscribe
+                    </button>
+                </form>
+                <p class="text-gray-500 text-xs mt-4">
+                    By subscribing, you agree to our Privacy Policy and consent to receive updates from our company.
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
+                <div class="lg:col-span-2">
+                    <h3 class="font-playfair text-2xl text-white mb-4">
+                        <span class="text-pink-500">PETAL</span><span class="text-white">GLOW</span>
+                    </h3>
+                    <p class="mb-4">
+                        Luxury beauty and wellness products curated for your unique glow. Discover your perfect routine with our expert recommendations.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-pink-500 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-pink-500 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-pink-500 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-pink-500 transition">
+                            <i class="fab fa-pinterest-p"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-pink-500 transition">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-medium text-white mb-4">Shop</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-pink-500 transition">Skincare</a></li>
+                        <li><a href="#" class="hover:text-pink-500 transition">Makeup</a></li>
+                        <li><a href="#" class="hover:text-pink-500 transition">Fragrance</a></li>
+                        <li><a href="#" class="hover:text-pink-500 transition">Wellness</a></li>
+                        <li><a href="#" class="hover:text-pink-500 transition">New Arrivals</a></li>
+                        <li><a href="#" class="hover:text-pink-500 transition">Best Sellers</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-medium text-white mb-4">About</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-pink-500 transition">Our Story</a></li>
+                        <li><a href="#" class="hover:text-pink-500 transition">Sustainability</a></li>
+                        <li><a href="#" class="hover:text-pink-500 transition">Press</a></li>
+                        <li><a href="#" class="hover:text-pink-500 transition">Careers</a></li>
+                        <li><a href="#" class="hover:text-pink-500 transition">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-medium text-white mb-4">Help</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-pink-500 transition">Customer Service</a></li>
+                        <li><a href="#" class="hover:text-pink-500 transition">Shipping & Returns</a></li>
+                        <li><a href="#" class="hover:text-pink-500 transition">Store Locator</a></li>
+                        <li><a href="#" class="hover:text-pink-500 transition">FAQ</a></li>
+                        <li><a href="#" class="hover:text-pink-500 transition">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <div class="text-sm text-gray-500 mb-4 md:mb-0">
+                    &copy; 2023 PetalGlow. All rights reserved.
+                </div>
+                <div class="flex flex-wrap gap-4 text-sm">
+                    <a href="#" class="hover:text-pink-500 transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-pink-500 transition">Terms of Service</a>
+                    <a href="#" class="hover:text-pink-500 transition">Accessibility</a>
+                    <a href="#" class="hover:text-pink-500 transition">Do Not Sell My Information</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Cart page loaded');
+            
+            // Quantity selector functionality
+            document.querySelectorAll('.quantity-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const input = this.parentElement.querySelector('.quantity-input');
+                    let value = parseInt(input.value);
+                    
+                    if (this.classList.contains('decrement')) {
+                        if (value > 1) {
+                            input.value = value - 1;
+                        }
+                    } else if (this.classList.contains('increment')) {
+                        input.value = value + 1;
+                    }
+                    
+                    // In a real app, you would update the cart total here
+                });
+            });
+            
+            // Input validation for quantity
+            document.querySelectorAll('.quantity-input').forEach(input => {
+                input.addEventListener('change', function() {
+                    if (this.value < 1 || isNaN(this.value)) {
+                        this.value = 1;
+                    }
+                });
+            });
+            
+            // This would be expanded with actual cart functionality in a real application
+        });
+    </script>
+</body>
+</html
